@@ -22,21 +22,24 @@
 
 Из корня `D:\РАБОТА\Project\NomiSite`:
 
-| Роль    | Команда                  |
-| ------- | ------------------------ |
-| install | `npm run install:app`    |
-| dev     | `npm run dev`            |
-| build   | `npm run build`          |
-| lint    | `npm run lint`           |
-| format  | `npm run format`         |
-| preview | `npm run preview`        |
+| Роль      | Команда               | Что делает                        |
+| --------- | --------------------- | --------------------------------- |
+| install   | `npm install`         | ставит зависимости приложения     |
+| build     | `npm run build`       | прод-сборка (`tsc -b && vite build`) |
+| test      | `npm run lint`        | oxlint                            |
+| check     | `npm run typecheck`   | проверка типов (`tsc -b`)         |
 
-Эквивалент напрямую в `nomi-site`: `npm install`, `npm run dev`, `npm run build`,
-`npm run lint`, `npm run format`, `npm run preview`.
+Эквивалент напрямую в `nomi-site`: `npm install`, `npm run build`, `npm run lint`,
+`npm run typecheck`, `npm run format`, `npm run preview`.
+
+**`npm run dev` — это сервер, он не завершается.** Поэтому в список
+автоматических команд проекта он не входит: инструменты проверки ждут от команды
+завершения и помечают вечный сервер как сбой. Запускать `dev` вручную, когда нужно
+посмотреть сайт.
 
 Проверено: `npm install` (45 пакетов), `npm run build` (успешно), `npm run lint`
-(0 ошибок, 2 предупреждения в шаблонном `src/lib/anim.tsx`), dev-сервер отвечает
-`200` на `http://localhost:5173/`.
+(0 ошибок, 2 предупреждения в шаблонном `src/lib/anim.tsx`), `npm run typecheck`
+(успешно), dev-сервер отвечает `200` на `http://localhost:5173/`.
 
 ## Окружение
 
