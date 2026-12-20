@@ -10,21 +10,29 @@
 
 ## Корень проекта
 
-`D:\РАБОТА\Project\NomiSite\nomi-site`
+Команды запускаются **из корня `D:\РАБОТА\Project\NomiSite`** — там лежит
+обвязочный `package.json`, который перенаправляет вызовы в приложение через
+`npm --prefix nomi-site`.
 
-Создан из шаблона `frontend-developer-kit/frontend-developer` как самостоятельный
-проект: свой `package.json`, git-репозиторий, `.mcp.json`.
+Сам сайт: `D:\РАБОТА\Project\NomiSite\nomi-site` — создан из шаблона
+`frontend-developer-kit/frontend-developer` как самостоятельный проект: свой
+`package.json`, git-репозиторий, `.mcp.json`.
 
 ## Команды
 
-| Роль    | Команда           |
-| ------- | ----------------- |
-| install | `npm install`     |
-| dev     | `npm run dev`     |
-| build   | `npm run build`   |
-| lint    | `npm run lint`    |
-| format  | `npm run format`  |
-| preview | `npm run preview` |
+Из корня `D:\РАБОТА\Project\NomiSite`:
+
+| Роль    | Команда                  |
+| ------- | ------------------------ |
+| install | `npm run install:app`    |
+| dev     | `npm run dev`            |
+| build   | `npm run build`          |
+| lint    | `npm run lint`           |
+| format  | `npm run format`         |
+| preview | `npm run preview`        |
+
+Эквивалент напрямую в `nomi-site`: `npm install`, `npm run dev`, `npm run build`,
+`npm run lint`, `npm run format`, `npm run preview`.
 
 Проверено: `npm install` (45 пакетов), `npm run build` (успешно), `npm run lint`
 (0 ошибок, 2 предупреждения в шаблонном `src/lib/anim.tsx`), dev-сервер отвечает
@@ -33,8 +41,13 @@
 ## Окружение
 
 - Node.js `v26.15.1`, npm `11.21.3` — установлены через winget.
-- Путь Node: `C:\Program Files\nodejs` (в новых консолях подхватится сам).
-- Git установлен, репозиторий инициализирован, первый коммит сделан.
+- Путь Node: `C:\Program Files\nodejs`. **В системный PATH прописан** (в новых
+  консолях находится сам). В сессиях, открытых ДО установки (как консоль Craft),
+  PATH остаётся старым — на этот случай в
+  `%LOCALAPPDATA%\Microsoft\WindowsApps\` положены обёртки `node.cmd`, `npm.cmd`,
+  `npx.cmd`, которые вызывают реальные файлы из `C:\Program Files\nodejs`.
+  После перезапуска VS Code/консоли обёртки безвредны и не мешают.
+- Git установлен, репозиторий инициализирован, коммиты сделаны.
 - `.env` игнорируется git (проверено `git check-ignore .env`).
 
 ## Figma
