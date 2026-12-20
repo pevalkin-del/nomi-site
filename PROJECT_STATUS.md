@@ -91,6 +91,23 @@ H3-48, H4/32, Body/24…12), `768/*` (H1-64, H2-48, Display-128, H4/32, Body/24�
 Шрифт по умолчанию — **Inter**. В файле ранее встречался Roboto и ручные размеры —
 при вёрстке сверить с реальными слоями.
 
+## Публикация (GitHub Pages)
+
+- Репозиторий: https://github.com/pevalkin-del/nomi-site
+- Сайт: **https://pevalkin-del.github.io/nomi-site/**
+- Ветка по умолчанию: `main`. Push в `main` → автоматический деплой.
+- В `vite.config.ts` задан `base: '/nomi-site/'` для сборки (в dev — `'/'`),
+  иначе ресурсы на Pages не находились бы.
+
+Workflow в `.github/workflows/`:
+
+- `deploy.yml` — `npm ci` → `lint` → `build` → выгрузка `dist` на Pages.
+- `gitleaks.yml` — скан всей истории на секреты. Штатный `gitleaks-action` на
+  первом пуше падает (сравнивает с несуществующим предыдущим коммитом), поэтому
+  бинарник gitleaks запускается напрямую.
+
+Проверено: оба workflow успешны, живой сайт отдаёт `200`, JS/CSS/favicon — `200`.
+
 ## Ассеты
 
 - Растровые фото: целевая папка `nomi-site/src/assets/photo/`.
