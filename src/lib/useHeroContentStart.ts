@@ -18,8 +18,7 @@ export function useHeroContentStart(
 
     let frame = 0
     const checkMask = () => {
-      const { top, bottom, height } = photo.getBoundingClientRect()
-      const viewportHeight = document.documentElement.clientHeight
+      const { height } = photo.getBoundingClientRect()
       const clip = getComputedStyle(photo).clipPath
       const insets = clip.match(/^inset\(([^)]+)\)/)?.[1].split(/\s+/)
       const bottomInset = insets?.[2] ?? insets?.[0] ?? '0'
@@ -27,10 +26,11 @@ export function useHeroContentStart(
       const clippedHeight = bottomInset.endsWith('%')
         ? (height * insetValue) / 100
         : insetValue
-      const visibleHeight =
-        Math.min(viewportHeight, bottom - clippedHeight) - Math.max(0, top)
-
-      if (visibleHeight >= viewportHeight * visibleScreenThreshold) {
+      // Высота маски совпадает с динамической высотой Hero.
+      if (
+        height > 0 &&
+        height - clippedHeight >= height * visibleScreenThreshold
+      ) {
         onStart()
       } else {
         frame = requestAnimationFrame(checkMask)
