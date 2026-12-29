@@ -1,10 +1,34 @@
+import { useCallback, useState } from 'react'
+import Hero, { type HeroIntroPhase } from './components/Hero'
+import Preloader from './components/Preloader'
+
+function createHeroMediaGate() {
+  let complete!: () => void
+  const ready = new Promise<void>((resolve) => {
+    complete = resolve
+  })
+  return { ready, complete }
+}
+
 function App() {
+  const [introPhase, setIntroPhase] = useState<HeroIntroPhase>('preloader')
+  const [heroMedia] = useState(createHeroMediaGate)
+  const revealVideo = useCallback(() => setIntroPhase('revealing-video'), [])
+  const finishIntro = useCallback(() => setIntroPhase('video-ready'), [])
+
   return (
-    <main className="flex min-h-screen items-center justify-center bg-white text-neutral-900">
-      <p className="text-sm text-neutral-500">
-        Пусто. Готово к вёрстке первого макета из Figma.
-      </p>
-    </main>
+    <>
+      {introPhase === 'preloader' && (
+        <Preloader mediaReady={heroMedia.ready} onFadeComplete={revealVideo} />
+      )}
+      <main>
+        <Hero
+          introPhase={introPhase}
+          onMediaReady={heroMedia.complete}
+          onVideoRevealComplete={finishIntro}
+        />
+      </main>
+    </>
   )
 }
 
