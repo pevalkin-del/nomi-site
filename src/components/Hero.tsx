@@ -67,6 +67,7 @@ export default function Hero({
     <section
       id={sectionIds.hero}
       className="hero"
+      data-header-theme="dark"
       data-intro={introPhase}
       data-content={contentPhase}
       aria-labelledby="hero-title"

@@ -21,7 +21,7 @@ export default function SiteHeader({
   const [menuOpen, setMenuOpen] = useState(false)
   const menuId = useId()
   const closeMenu = useCallback(() => setMenuOpen(false), [])
-  const { shellRef, headerRef, slotRef, hidden } = useHeaderScroll(menuOpen)
+  const { shellRef, headerRef, slotRef, hidden, theme } = useHeaderScroll(menuOpen)
 
   return (
     <>
@@ -32,6 +32,7 @@ export default function SiteHeader({
           className="site-header-shell"
           data-site-header
           data-hidden={hidden}
+          data-theme={theme}
           inert={hidden || !introComplete}
         >
           <header ref={headerRef} className="site-header">

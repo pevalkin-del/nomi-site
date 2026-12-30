@@ -96,10 +96,24 @@ export function scrollToAnchor(href: string) {
     href === `#${sectionIds.hero}`
       ? 0
       : (header?.getBoundingClientRect().height ?? 0)
-  const top = Math.max(
-    0,
-    window.scrollY + target.getBoundingClientRect().top - offset,
-  )
+  const transition =
+    href === '#' + sectionIds.about
+      ? target.closest<HTMLElement>('[data-hero-about-transition]')
+      : null
+  const transitionDistance = transition
+    ? Number.parseFloat(
+        getComputedStyle(transition).getPropertyValue(
+          '--hero-about-transition-distance',
+        ),
+      )
+    : Number.NaN
+  const targetTop =
+    transition && Number.isFinite(transitionDistance)
+      ? transition.getBoundingClientRect().top +
+        window.scrollY +
+        transitionDistance
+      : window.scrollY + target.getBoundingClientRect().top
+  const top = Math.max(0, targetTop - offset)
   trackAnchorScroll()
   window.scrollTo({
     top,

@@ -2,12 +2,15 @@ import { useLayoutEffect, useRef, useState } from 'react'
 import { anchorScrollEvents, isAnchorScrolling, sectionIds } from './navigation'
 import { createHeaderScrollState, updateHeaderScroll } from './headerScroll'
 
+type HeaderTheme = 'dark' | 'light'
+
 /** Один механизм для всех ширин: измерение, сохранение места и направление скролла. */
 export function useHeaderScroll(menuOpen: boolean) {
   const shellRef = useRef<HTMLDivElement>(null)
   const headerRef = useRef<HTMLElement>(null)
   const slotRef = useRef<HTMLDivElement>(null)
   const [hidden, setHidden] = useState(false)
+  const [theme, setTheme] = useState<HeaderTheme>('dark')
 
   useLayoutEffect(() => {
     const shell = shellRef.current!
@@ -39,6 +42,25 @@ export function useHeaderScroll(menuOpen: boolean) {
     let frame = 0
     let restoringMenuScroll = document.body.style.position === 'fixed'
     const hero = document.getElementById(sectionIds.hero)
+    const transition = document.querySelector<HTMLElement>(
+      '[data-hero-about-transition]',
+    )
+    const updateTheme = () => {
+      const headerBottom = shellRef.current?.getBoundingClientRect().bottom ?? 0
+      let nextTheme: HeaderTheme = 'dark'
+
+      for (const section of document.querySelectorAll<HTMLElement>(
+        '[data-header-theme]',
+      )) {
+        if (section.getBoundingClientRect().top <= headerBottom) {
+          const sectionTheme = section.dataset.headerTheme
+          if (sectionTheme === 'light' || sectionTheme === 'dark')
+            nextTheme = sectionTheme
+        }
+      }
+
+      setTheme(nextTheme)
+    }
     const sample = () => {
       frame = 0
       const maxY = Math.max(
@@ -57,8 +79,10 @@ export function useHeaderScroll(menuOpen: boolean) {
         restoringMenuScroll = false
       }
       const inHero = hero
-        ? hero.getBoundingClientRect().bottom > 0
+        ? hero.getBoundingClientRect().bottom > 0 &&
+          transition?.dataset.transitionState !== 'settled'
         : position === 0
+      updateTheme()
       state = updateHeaderScroll(
         state,
         position,
@@ -72,6 +96,7 @@ export function useHeaderScroll(menuOpen: boolean) {
     const reset = () => {
       state = createHeaderScrollState(window.scrollY)
       setHidden(false)
+      updateTheme()
       schedule()
     }
     const keyboard = (event: KeyboardEvent) => {
@@ -93,5 +118,5 @@ export function useHeaderScroll(menuOpen: boolean) {
     }
   }, [menuOpen])
 
-  return { shellRef, headerRef, slotRef, hidden: hidden && !menuOpen }
+  return { shellRef, headerRef, slotRef, hidden: hidden && !menuOpen, theme }
 }

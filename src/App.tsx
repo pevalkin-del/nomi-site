@@ -1,6 +1,8 @@
 import { useCallback, useState } from 'react'
 import Hero, { type HeroIntroPhase } from './components/Hero'
+import About from './components/About'
 import Preloader from './components/Preloader'
+import HeroAboutTransition from './components/HeroAboutTransition'
 
 function createHeroMediaGate() {
   let complete!: () => void
@@ -22,11 +24,14 @@ function App() {
         <Preloader mediaReady={heroMedia.ready} onFadeComplete={revealVideo} />
       )}
       <main>
-        <Hero
-          introPhase={introPhase}
-          onMediaReady={heroMedia.complete}
-          onVideoRevealComplete={finishIntro}
-        />
+        <HeroAboutTransition>
+          <Hero
+            introPhase={introPhase}
+            onMediaReady={heroMedia.complete}
+            onVideoRevealComplete={finishIntro}
+          />
+          <About />
+        </HeroAboutTransition>
       </main>
     </>
   )
